@@ -1,0 +1,21 @@
+﻿@model TicketData
+
+<h2>Add New Issue</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<form asp-controller="Issue" asp-action="Create" method="post" Console.WriteLine("POST Create hit");>
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Title" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Description" class="form-control" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary" >Save</button>
+    <a asp-controller="Issue" asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

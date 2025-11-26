@@ -1,0 +1,30 @@
+﻿@model IEnumerable<TicketData>
+
+<h2>Issue List</h2>
+<a asp-action="Create" class="btn btn-primary mb-2">Add Issue</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Date Created</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var issue in Model)
+    {
+        <tr>
+            <td>@issue.IssueId</td>
+            <td>@issue.Title</td>
+            <td>@issue.Status</td>
+            <td>@issue.DateCreated.ToString("yyyy-MM-dd")</td>
+            <td>
+                @if (issue.Status == "Open")
+                {
+                    <a asp-action="Resolve" asp-route-id="@issue.IssueId" class="btn btn-success btn-sm">Resolve</a>
+                }
+                <a asp-action="Delete" asp-route-id="@issue.IssueId" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
